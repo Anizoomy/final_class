@@ -38,4 +38,20 @@ console.log("Plain password", password);
       error: error.message
     })
   }
+};
+
+exports.getAll = async (req, res)=>{
+try {
+  const data = await userModel.find()
+  res.status(200).json({
+    message: "Find all students below",
+    data: data
+  })
+
+} catch (error) {
+  res.status(500).json({
+    message: "Internal server error",
+    error: error.message
+  })
+}
 }
